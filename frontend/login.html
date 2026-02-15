@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WMS Lite — Вход</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link href="assets/theme.css" rel="stylesheet" />
+</head>
+<body>
+
+<div class="container wms-auth py-4">
+  <div class="row justify-content-center w-100">
+    <div class="col-12 col-lg-10">
+
+      <div class="card shadow-sm wms-auth-card">
+        <div class="row g-0">
+
+          <!-- Левая "герой"-панель -->
+          <div class="col-md-5 d-none d-md-block wms-auth-hero p-4">
+            <div class="d-flex align-items-center gap-2 mb-3">
+              <i class="bi bi-box-seam fs-3"></i>
+              <div>
+                <div class="h4 mb-0">WMS Lite</div>
+                <div class="small opacity-75">Warehouse Management System</div>
+              </div>
+            </div>
+
+            <div class="mt-4">
+              <span class="badge rounded-pill">JWT + роли</span>
+              <span class="badge rounded-pill ms-2">FIFO / LIFO</span>
+              <span class="badge rounded-pill ms-2">Заказы + резерв</span>
+            </div>
+
+            <div class="mt-4 opacity-90">
+              <div class="d-flex gap-2 mb-2"><i class="bi bi-check2-circle"></i><span>Учет товаров и остатков</span></div>
+              <div class="d-flex gap-2 mb-2"><i class="bi bi-check2-circle"></i><span>Складские операции и инвентаризация</span></div>
+              <div class="d-flex gap-2"><i class="bi bi-check2-circle"></i><span>История статусов заказов</span></div>
+            </div>
+
+            <div class="mt-4 small opacity-75">
+              Подсказка: API-документация доступна по <code class="text-white">/docs</code>
+            </div>
+          </div>
+
+          <!-- Правая часть: формы -->
+          <div class="col-md-7 p-4">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+              <div>
+                <h1 class="h4 mb-1">Вход в систему</h1>
+                <p class="text-muted mb-0">Введите email и пароль</p>
+              </div>
+              <a class="btn btn-outline-primary btn-sm" href="http://localhost:8000/docs" target="_blank" rel="noreferrer">
+                <i class="bi bi-braces"></i> Swagger
+              </a>
+            </div>
+
+            <div id="alert" class="mt-3"></div>
+
+            <form id="loginForm" novalidate class="mt-3">
+              <div class="mb-3">
+                <label class="form-label">Email</label>
+                <div class="input-group">
+                  <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                  <input class="form-control" type="email" id="email" placeholder="например: admin@local" required />
+                  <div class="invalid-feedback">Введите корректный email</div>
+                </div>
+              </div>
+
+              <div class="mb-2">
+                <label class="form-label">Пароль</label>
+                <div class="input-group">
+                  <span class="input-group-text"><i class="bi bi-shield-lock"></i></span>
+                  <input class="form-control" type="password" id="password" minlength="6" required />
+                  <button class="btn btn-outline-primary" type="button" id="togglePwd" title="Показать/скрыть">
+                    <i class="bi bi-eye"></i>
+                  </button>
+                  <div class="invalid-feedback">Минимум 6 символов</div>
+                </div>
+              </div>
+
+              <div class="d-flex justify-content-between align-items-center mt-2">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="remember" checked />
+                  <label class="form-check-label text-muted">Запомнить вход</label>
+                </div>
+                <button class="btn btn-link text-decoration-none" type="button" id="fillDemo">
+                  <i class="bi bi-magic"></i> Заполнить демо
+                </button>
+              </div>
+
+              <div class="d-grid mt-3">
+                <button class="btn btn-primary" type="submit">
+                  <i class="bi bi-box-arrow-in-right me-1"></i> Войти
+                </button>
+              </div>
+            </form>
+
+            <hr class="my-4" />
+
+            <div class="d-flex justify-content-between align-items-center">
+              <div>
+                <div class="fw-semibold">Нет аккаунта?</div>
+                <div class="text-muted small">Для демо можно зарегистрироваться</div>
+              </div>
+              <button class="btn btn-outline-primary" type="button" data-bs-toggle="collapse" data-bs-target="#regBlock" aria-expanded="false">
+                <i class="bi bi-person-plus"></i> Регистрация
+              </button>
+            </div>
+
+            <div class="collapse mt-3" id="regBlock">
+              <div class="card shadow-sm">
+                <div class="card-body">
+                  <form id="registerForm" novalidate>
+                    <div class="mb-3">
+                      <label class="form-label">Имя (необязательно)</label>
+                      <input class="form-control" type="text" id="fullName" placeholder="например: Евгений" />
+                    </div>
+                    <div class="d-grid">
+                      <button class="btn btn-outline-primary" type="submit">
+                        <i class="bi bi-check2-circle me-1"></i> Зарегистрироваться
+                      </button>
+                    </div>
+                    <div class="text-muted small mt-2">
+                      Регистрация использует email и пароль из формы входа.
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+
+            <div class="small text-muted mt-4">
+              Первый админ (по умолчанию): <code>admin@local</code> / <code>admin123</code>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/api.js"></script>
+<script src="assets/auth.js"></script>
+<script src="assets/ui.js"></script>
+<script>
+  // Если уже авторизованы — сразу на дашборд
+  if (localStorage.getItem('token')) {
+    window.location.href = 'dashboard.html';
+  }
+
+  const loginForm = document.getElementById('loginForm');
+  const registerForm = document.getElementById('registerForm');
+
+  // Показать/скрыть пароль
+  document.getElementById('togglePwd').addEventListener('click', () => {
+    const input = document.getElementById('password');
+    const icon = document.querySelector('#togglePwd i');
+    const isPwd = input.type === 'password';
+    input.type = isPwd ? 'text' : 'password';
+    icon.className = isPwd ? 'bi bi-eye-slash' : 'bi bi-eye';
+  });
+
+  // Заполнить демо-логин
+  document.getElementById('fillDemo').addEventListener('click', () => {
+    document.getElementById('email').value = 'admin@local';
+    document.getElementById('password').value = 'admin123';
+  });
+
+  loginForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    clearAlert('alert');
+
+    if (!loginForm.checkValidity()) {
+      loginForm.classList.add('was-validated');
+      return;
+    }
+
+    try {
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+
+      // Если пользователь снял "Запомнить" — чистим старую сессию
+      if (!document.getElementById('remember').checked) {
+        localStorage.removeItem('token');
+        localStorage.removeItem('user');
+      }
+
+      await login(email, password);
+      window.location.href = 'dashboard.html';
+    } catch (err) {
+      showAlert('alert', err.message, 'danger');
+    }
+  });
+
+  registerForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    clearAlert('alert');
+
+    // email+password берём из формы логина
+    if (!loginForm.checkValidity()) {
+      loginForm.classList.add('was-validated');
+      return;
+    }
+
+    try {
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      const full_name = document.getElementById('fullName').value.trim() || null;
+      await register(email, password, full_name);
+      window.location.href = 'dashboard.html';
+    } catch (err) {
+      showAlert('alert', err.message, 'danger');
+    }
+  });
+</script>
+
+</body>
+</html>

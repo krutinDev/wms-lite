@@ -1,0 +1,209 @@
+:root {
+  --wms-purple-900: #2e1065;
+  --wms-purple-800: #3b0764;
+  --wms-purple-700: #5b21b6;
+  --wms-purple-600: #7c3aed;
+  --wms-purple-500: #8b5cf6;
+  --wms-purple-200: #ddd6fe;
+
+  --wms-surface: #ffffff;
+  --wms-surface-2: rgba(124, 58, 237, 0.06);
+  --wms-border: rgba(124, 58, 237, 0.18);
+
+  --bs-primary: var(--wms-purple-600);
+  --bs-primary-rgb: 124, 58, 237;
+  --bs-link-color: var(--wms-purple-600);
+  --bs-link-hover-color: #6d28d9;
+}
+
+html, body { height: 100%; }
+
+body {
+  background:
+    radial-gradient(900px 500px at 12% 8%, rgba(124, 58, 237, 0.14), transparent 60%),
+    radial-gradient(700px 400px at 95% 18%, rgba(139, 92, 246, 0.12), transparent 55%),
+    linear-gradient(180deg, #fafaff, #f7f7ff 70%, #ffffff);
+}
+
+.navbar.wms-navbar {
+  background: linear-gradient(90deg, var(--wms-purple-800), var(--wms-purple-700), var(--wms-purple-600));
+  box-shadow: 0 10px 30px rgba(46, 16, 101, 0.18);
+}
+
+.navbar .navbar-brand {
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.navbar .nav-link {
+  color: rgba(255, 255, 255, 0.88) !important;
+  border-radius: 999px;
+  padding: 0.45rem 0.85rem;
+  transition: background-color 120ms ease, transform 120ms ease;
+}
+
+.navbar .nav-link:hover {
+  background: rgba(255, 255, 255, 0.12);
+  transform: translateY(-1px);
+}
+
+.navbar .nav-link.active {
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff !important;
+}
+
+/* Карточки */
+.card {
+  border-radius: 18px;
+  border: 1px solid var(--wms-border);
+}
+
+.card.shadow-sm {
+  box-shadow:
+    0 12px 30px rgba(46, 16, 101, 0.10),
+    0 1px 0 rgba(46, 16, 101, 0.04) !important;
+}
+
+.card .card-body {
+  padding: 1.1rem 1.1rem;
+}
+
+.btn {
+  border-radius: 12px;
+}
+
+.btn-primary {
+  background: var(--wms-purple-600);
+  border-color: var(--wms-purple-600);
+}
+
+.btn-primary:hover {
+  background: #6d28d9;
+  border-color: #6d28d9;
+}
+
+.btn-outline-primary {
+  border-color: var(--wms-purple-600);
+  color: var(--wms-purple-600);
+}
+
+.btn-outline-primary:hover {
+  background: var(--wms-purple-600);
+  border-color: var(--wms-purple-600);
+  color: #fff;
+}
+
+.btn-outline-secondary:hover {
+  transform: translateY(-1px);
+}
+
+.form-control, .form-select, .input-group-text {
+  border-radius: 12px;
+  border-color: rgba(124, 58, 237, 0.22);
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: rgba(124, 58, 237, 0.55);
+  box-shadow: 0 0 0 0.25rem rgba(124, 58, 237, 0.14);
+}
+
+.form-label {
+  font-weight: 600;
+  color: rgba(17, 24, 39, 0.78);
+}
+
+.table {
+  margin-bottom: 0.6rem;
+}
+
+.table thead th {
+  background: var(--wms-surface-2);
+  border-bottom-color: rgba(124, 58, 237, 0.22);
+  font-weight: 700;
+}
+
+.table tbody tr:hover {
+  background: rgba(124, 58, 237, 0.05);
+}
+
+code {
+  background: rgba(124, 58, 237, 0.10);
+  border: 1px solid rgba(124, 58, 237, 0.12);
+  padding: 0.12rem 0.35rem;
+  border-radius: 10px;
+}
+
+.alert {
+  border-radius: 14px;
+  border: 1px solid rgba(124, 58, 237, 0.18);
+  box-shadow: 0 10px 22px rgba(46, 16, 101, 0.06);
+}
+
+.alert .btn-close {
+  opacity: 0.7;
+}
+
+.wms-user-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #fff;
+  font-weight: 600;
+}
+
+.wms-role-badge {
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  font-weight: 700;
+}
+
+.badge.badge-status {
+  border-radius: 999px;
+  border: 1px solid rgba(124, 58, 237, 0.22);
+  background: rgba(124, 58, 237, 0.10);
+  color: #4c1d95;
+  font-weight: 800;
+}
+
+.badge-status-reserved { background: rgba(124, 58, 237, 0.12); }
+.badge-status-picking  { background: rgba(59, 130, 246, 0.12); border-color: rgba(59, 130, 246, 0.22); color: #1e40af; }
+.badge-status-shipped  { background: rgba(16, 185, 129, 0.14); border-color: rgba(16, 185, 129, 0.22); color: #065f46; }
+.badge-status-cancelled{ background: rgba(239, 68, 68, 0.12); border-color: rgba(239, 68, 68, 0.22); color: #991b1b; }
+
+.wms-auth {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+}
+
+.wms-auth-card {
+  border-radius: 22px;
+  overflow: hidden;
+}
+
+.wms-auth-hero {
+  background: linear-gradient(135deg, var(--wms-purple-900), var(--wms-purple-700), var(--wms-purple-500));
+  color: #fff;
+}
+
+.wms-auth-hero .badge {
+  background: rgba(255, 255, 255, 0.16) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.modal-content {
+  border-radius: 18px;
+  border: 1px solid rgba(124, 58, 237, 0.18);
+}
+
+.modal-header {
+  background: rgba(124, 58, 237, 0.06);
+}
+
+.text-muted { color: rgba(17, 24, 39, 0.55) !important; }
